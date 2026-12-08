@@ -25,7 +25,11 @@ folder: all file authority is the IDE's, which you started.
 
 - Arduino IDE 2.x (verified against 2.3.11 on Ubuntu 24.04, Electron 30.1.2).
 - The IDE must be started with `--remote-debugging-port=9222`.
-- DeepSeek Harness with the plugin manager, and Node.js 20.19 or newer.
+- DeepSeek Harness with the plugin manager. DeepSeek Harness itself requires
+  Node.js 24.9 or newer; the MCP server alone would run on 20.19.
+
+A step-by-step guide for setting this up on Ubuntu and Windows, including the
+launcher flag for each platform, is in [docs/SETUP.md](docs/SETUP.md).
 
 ## 1. Start the IDE with the debugging port
 
