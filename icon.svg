@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Arduino IDE bridge">
+  <!-- Board outline: the "open project" the agent works inside. -->
+  <rect x="4" y="14" width="56" height="36" rx="5" fill="none" stroke="#00979D" stroke-width="3"/>
+  <!-- Chip: the IDE process the bridge attaches to. -->
+  <rect x="24" y="26" width="16" height="12" rx="2" fill="#00979D"/>
+  <!-- Pins on both sides: the bridge linking editor and build. -->
+  <g stroke="#00979D" stroke-width="2.5" stroke-linecap="round">
+    <line x1="12" y1="32" x2="18" y2="32"/>
+    <line x1="46" y1="32" x2="52" y2="32"/>
+    <line x1="30" y1="18" x2="30" y2="22"/>
+    <line x1="34" y1="18" x2="34" y2="22"/>
+    <line x1="30" y1="42" x2="30" y2="46"/>
+    <line x1="34" y1="42" x2="34" y2="46"/>
+  </g>
+</svg>

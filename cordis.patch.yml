@@ -1,0 +1,34 @@
+# dsh-arduino-ide: Arduino IDE 2.x window bridge for DeepSeek Harness.
+#
+# This bundle is applied after every bundle named in a profile's
+# `dsh.profile.bundles`, in order. It contributes two things:
+#
+#   1. the skill provider from `lib/skills.js`, which publishes the bundled
+#      `skills/arduino-ide/SKILL.md` so the agent knows how to use the tools;
+#   2. the stdio MCP server `index.js`, which speaks to the Arduino IDE window
+#      over the Chrome DevTools Protocol.
+#
+# The IDE itself must be started with `--remote-debugging-port=9222`; see the
+# README. Set DSH_MCP_ARDUINO_IDE=0 on the DSH process to run without the
+# server, for example while the IDE is closed.
+- insert:
+    - id: arduino-ide
+      name: 'dsh-arduino-ide'
+
+    - id: mcp-arduino-ide
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: !!js "process.env.DSH_MCP_ARDUINO_IDE === '0'"
+      config:
+        serverName: arduino-ide
+        transport: stdio
+        # Resolve the installed package from the profile tree instead of
+        # hardcoding a checkout path, so the bundle works wherever pnpm put it.
+        command: node
+        cwd: !!js "(() => { const p = process.getBuiltinModule('node:path'); const req = process.getBuiltinModule('node:module').createRequire(baseUrl); return p.dirname(req.resolve('dsh-arduino-ide/package.json')) })()"
+        args:
+          - !!js "process.getBuiltinModule('node:path').join((() => { const p = process.getBuiltinModule('node:path'); const req = process.getBuiltinModule('node:module').createRequire(baseUrl); return p.dirname(req.resolve('dsh-arduino-ide/package.json')) })(), 'index.js')"
+        # Compiling a sketch takes far longer than a quick tool call.
+        toolCallTimeoutMs: 180000
+        # The harness may start while the IDE is closed: `ide_status` reports
+        # that clearly, so failing the whole bundle would be worse.
+        failOnStartupError: false

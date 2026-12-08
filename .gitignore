@@ -1,0 +1,7 @@
+# Dependencies are installed by the DSH plugin manager (pnpm) from package.json.
+node_modules/
+package-lock.json
+
+# Editor and OS noise.
+.DS_Store
+*.log

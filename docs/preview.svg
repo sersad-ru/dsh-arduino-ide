@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="An agent asks the Arduino IDE window to create a file in src and the IDE reports a compiler error back">
+  <rect width="640" height="300" fill="#1b1f24"/>
+
+  <!-- Left: the agent side. -->
+  <rect x="32" y="48" width="248" height="204" rx="10" fill="#242a32" stroke="#3a424b" stroke-width="2"/>
+  <rect x="52" y="70" width="150" height="10" rx="5" fill="#5c6773"/>
+  <rect x="52" y="92" width="208" height="8" rx="4" fill="#39424c"/>
+  <rect x="52" y="108" width="170" height="8" rx="4" fill="#39424c"/>
+  <rect x="52" y="136" width="208" height="34" rx="6" fill="#00979D" opacity="0.22"/>
+  <rect x="64" y="148" width="120" height="10" rx="5" fill="#12b5bd"/>
+  <rect x="52" y="186" width="208" height="8" rx="4" fill="#39424c"/>
+  <rect x="52" y="202" width="140" height="8" rx="4" fill="#39424c"/>
+  <rect x="52" y="222" width="96" height="10" rx="5" fill="#4d5762"/>
+
+  <!-- Arrow: the tool call. -->
+  <g stroke="#12b5bd" stroke-width="3" fill="none" stroke-linecap="round">
+    <line x1="292" y1="118" x2="344" y2="118"/>
+    <polyline points="336,110 346,118 336,126"/>
+    <line x1="344" y1="188" x2="292" y2="188"/>
+    <polyline points="300,180 290,188 300,196"/>
+  </g>
+  <text x="318" y="104" fill="#7f8b97" font-family="sans-serif" font-size="12" text-anchor="middle">tool</text>
+  <text x="318" y="212" fill="#7f8b97" font-family="sans-serif" font-size="12" text-anchor="middle">result</text>
+
+  <!-- Right: the IDE window. -->
+  <rect x="360" y="48" width="248" height="204" rx="10" fill="#242a32" stroke="#00979D" stroke-width="2"/>
+  <rect x="360" y="48" width="248" height="26" rx="10" fill="#2b3239"/>
+  <circle cx="376" cy="61" r="4" fill="#4d5762"/>
+  <rect x="390" y="57" width="96" height="8" rx="4" fill="#4d5762"/>
+
+  <!-- File tree with src folder. -->
+  <rect x="376" y="88" width="12" height="10" rx="2" fill="#7f8b97"/>
+  <rect x="396" y="89" width="52" height="8" rx="4" fill="#7f8b97"/>
+  <rect x="392" y="110" width="12" height="10" rx="2" fill="#12b5bd"/>
+  <rect x="412" y="111" width="88" height="8" rx="4" fill="#12b5bd"/>
+  <rect x="412" y="130" width="70" height="8" rx="4" fill="#4d5762"/>
+
+  <!-- Compiler error block. -->
+  <rect x="376" y="156" width="216" height="76" rx="6" fill="#3a2026" stroke="#c0504d" stroke-width="2"/>
+  <rect x="390" y="170" width="12" height="8" rx="4" fill="#e06c75"/>
+  <rect x="410" y="170" width="150" height="8" rx="4" fill="#e06c75"/>
+  <rect x="390" y="188" width="180" height="7" rx="3.5" fill="#8a5a5f"/>
+  <rect x="390" y="204" width="120" height="7" rx="3.5" fill="#8a5a5f"/>
+</svg>

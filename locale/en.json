@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Arduino IDE bridge",
+    "description": "Works with the project you have open in the Arduino IDE 2.x window: creates files in the right folder through the IDE's own dialog, reads and replaces the text you selected, edits and saves through the editor, and turns compiler errors into file, line and message. The agent never needs write access to your project folder, because every change goes through the IDE itself. Requires the IDE to be started with --remote-debugging-port=9222; without it the tools report that the window is unreachable.",
+    "detail": "docs/DETAIL.md"
+  }
+}

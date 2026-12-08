@@ -1,0 +1,59 @@
+{
+  "name": "dsh-arduino-ide",
+  "version": "1.0.0",
+  "description": "Drive a running Arduino IDE 2.x window from DeepSeek Harness: create files in /src through the IDE dialog, read and replace the editor selection, and parse compiler errors from the build transcript.",
+  "type": "module",
+  "main": "./lib/skills.js",
+  "exports": {
+    ".": "./lib/skills.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "bin": {
+    "arduino-ide-mcp": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "skills",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sersad-ru/dsh-arduino-ide.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-bundle",
+    "mcp",
+    "arduino",
+    "arduino-ide",
+    "embedded"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "ws": "^8.18.0"
+  },
+  "homepage": "https://github.com/sersad-ru/dsh-arduino-ide#readme",
+  "bugs": {
+    "url": "https://github.com/sersad-ru/dsh-arduino-ide/issues"
+  }
+}
