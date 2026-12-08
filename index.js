@@ -12,7 +12,7 @@
  */
 
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -45,23 +45,49 @@ const packageManifest = (() => {
 const packageVersion = packageManifest.version ?? 'unknown';
 
 /**
+ * The profile directory this package was installed into.
+ *
+ * DSH scrubs every `DSH_*` variable from the environment it hands to MCP
+ * servers (see `scrubbedParentEnv` in `@deepseek-ai/dsh-subprocess`), so
+ * `DSH_PROFILE_DIR` is not available here even though the agent's own shell
+ * sees it. The profile is found by walking up from this package until a
+ * `package.json` declares `dsh.profile`; that file also records the dependency
+ * spec this package was installed with.
+ */
+function findProfileDir() {
+  const starts = [fileURLToPath(new URL('.', import.meta.url)), process.cwd()];
+  for (const start of starts) {
+    let directory = start;
+    for (let depth = 0; depth < 8; depth += 1) {
+      try {
+        const manifest = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'));
+        if (manifest?.dsh?.profile) return directory;
+      } catch {
+        /* no manifest here; keep walking */
+      }
+      const parent = dirname(directory);
+      if (parent === directory) break;
+      directory = parent;
+    }
+  }
+  return null;
+}
+
+/**
  * The spec this package was installed with.
  *
- * The plugin manager hands nothing to the server, but it does record the
- * dependency in the profile's `package.json`, and DSH passes `DSH_PROFILE_DIR`
- * to every process it starts. Reading the recorded value is authoritative:
- * a `link:` path, a Git address, or a registry range each imply a different
- * update path. An explicit env override exists for hosts that set one.
+ * Reading the recorded value is authoritative: a `link:` path, a Git address,
+ * or a registry range each imply a different update path. A host that sets
+ * `DSH_ARDUINO_IDE_SPEC` explicitly overrides the lookup.
  */
 function readInstallSpec() {
   if (process.env.DSH_ARDUINO_IDE_SPEC) return process.env.DSH_ARDUINO_IDE_SPEC;
-  const profileDir = process.env.DSH_PROFILE_DIR;
   const name = packageManifest.name;
-  if (!profileDir || !name) return null;
+  if (!name) return null;
+  const profileDir = process.env.DSH_PROFILE_DIR ?? findProfileDir();
+  if (!profileDir) return null;
   try {
-    const manifest = JSON.parse(
-      readFileSync(join(profileDir, 'package.json'), 'utf8')
-    );
+    const manifest = JSON.parse(readFileSync(join(profileDir, 'package.json'), 'utf8'));
     const recorded =
       manifest.dependencies?.[name] ??
       manifest.devDependencies?.[name] ??

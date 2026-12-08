@@ -1,6 +1,6 @@
 {
   "name": "dsh-arduino-ide",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Drive a running Arduino IDE 2.x window from DeepSeek Harness: create files in /src through the IDE dialog, read and replace the editor selection, and parse compiler errors from the build transcript.",
   "type": "module",
   "main": "./lib/skills.js",
